@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { CheckCircle, Save, Download, Upload, ExternalLink, Play } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface FinalStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
   onFinish: () => void;
 }
 

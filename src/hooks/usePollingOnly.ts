@@ -1,5 +1,13 @@
 import { useEffect, useState, useCallback, useRef } from 'react';
 import { supabase } from '@/lib/supabase';
+import type { TournamentStateDB } from '@/types/tournament-context';
+
+/** Lo que avisa el sondeo: la misma forma que un aviso de Realtime de Supabase. */
+export interface CambioDeEstado {
+  eventType: 'UPDATE';
+  new: TournamentStateDB;
+  old: null;
+}
 
 export interface PollingState {
   isActive: boolean;
@@ -10,7 +18,7 @@ export interface PollingState {
 
 interface UsePollingOnlyProps {
   tournamentId: string;
-  onStateUpdate: (payload: any) => void;
+  onStateUpdate: (payload: CambioDeEstado) => void;
   enabled?: boolean;
   interval?: number;
 }
@@ -29,7 +37,7 @@ export function usePollingOnly({
   });
 
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
-  const lastDataRef = useRef<any>(null);
+  const lastDataRef = useRef<TournamentStateDB | null>(null);
   const enabledRef = useRef(enabled);
 
   useEffect(() => {

@@ -6,17 +6,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Users, Target, Plus, Minus } from 'lucide-react';
+import type { WizardData, WizardPlayer } from '@/types/wizard';
 
 interface PlayersStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function PlayersStep({ data, onUpdate }: PlayersStepProps) {
   const players = data.players || [];
   const bountyModes = ['Fixed', 'Progressive', 'Percentage'];
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 
@@ -31,12 +32,12 @@ export function PlayersStep({ data, onUpdate }: PlayersStepProps) {
   };
 
   const removePlayer = (index: number) => {
-    const updatedPlayers = players.filter((_: any, i: number) => i !== index);
+    const updatedPlayers = players.filter((_, i: number) => i !== index);
     handleChange('players', updatedPlayers);
   };
 
-  const updatePlayer = (index: number, field: string, value: any) => {
-    const updatedPlayers = players.map((player: any, i: number) =>
+  const updatePlayer = <K extends keyof WizardPlayer>(index: number, field: K, value: WizardPlayer[K]) => {
+    const updatedPlayers = players.map((player, i: number) =>
       i === index ? { ...player, [field]: value } : player
     );
     handleChange('players', updatedPlayers);
@@ -77,7 +78,7 @@ export function PlayersStep({ data, onUpdate }: PlayersStepProps) {
               </div>
 
               <div className="space-y-2 max-h-64 overflow-y-auto">
-                {players.map((player: any, index: number) => (
+                {players.map((player, index: number) => (
                   <div key={player.id} className="flex items-center gap-3 p-2 border rounded">
                     <span className="w-8 text-sm">{index + 1}</span>
                     <Input

@@ -9,10 +9,11 @@ import { Switch } from '@/components/ui/switch';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Slider } from '@/components/ui/slider';
 import { Trophy, Plus, Minus, Settings2, Trash2, Target } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface PrizeDistributionStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function PrizeDistributionStep({ data, onUpdate }: PrizeDistributionStepProps) {
@@ -20,10 +21,10 @@ export function PrizeDistributionStep({ data, onUpdate }: PrizeDistributionStepP
   const [expectedBuyins, setExpectedBuyins] = useState(data.expectedBuyins || 50);
   const [placesItm, setPlacesItm] = useState(data.placesItm || 10);
   const [payoutSteepness, setPayoutSteepness] = useState(data.payoutSteepness || 0);
-  const [useNiceNumbers, setUseNiceNumbers] = useState(data.useNiceNumbers || true);
-  const [displayPrizeMoney, setDisplayPrizeMoney] = useState(data.displayPrizeMoney || true);
+  const [useNiceNumbers, setUseNiceNumbers] = useState<boolean>(data.useNiceNumbers ?? true);
+  const [displayPrizeMoney, setDisplayPrizeMoney] = useState<boolean>(data.displayPrizeMoney ?? true);
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 
@@ -53,7 +54,7 @@ export function PrizeDistributionStep({ data, onUpdate }: PrizeDistributionStepP
 
   const removePayoutPosition = (index: number) => {
     if (payoutStructure.length > 1) {
-      const newPayouts = payoutStructure.filter((_: any, i: number) => i !== index);
+      const newPayouts = payoutStructure.filter((_, i: number) => i !== index);
       handleChange('payoutStructure', newPayouts);
     }
   };

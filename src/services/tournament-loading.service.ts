@@ -1,6 +1,7 @@
 
 import { supabase } from '@/lib/supabase'
 import { Tournament } from '@/types/tournament-context'
+import { desdeJson } from '@/lib/json'
 
 export class TournamentLoadingService {
   static async loadTournaments(): Promise<Tournament[]> {
@@ -19,9 +20,9 @@ export class TournamentLoadingService {
       reentry_fee: tournament.reentry_fee,
       guaranteed_prize_pool: tournament.guaranteed_prize_pool,
       initial_stack: tournament.initial_stack,
-      levels: tournament.levels as any, // Type assertion for JSONB field
+      levels: desdeJson<Tournament['levels']>(tournament.levels),
       break_after_levels: tournament.break_after_levels,
-      payout_structure: tournament.payout_structure as any, // Type assertion for JSONB field
+      payout_structure: desdeJson<Tournament['payout_structure']>(tournament.payout_structure),
       status: tournament.status as "created" | "active" | "paused" | "finished", // Properly cast status
       created_by: tournament.created_by,
       created_at: tournament.created_at,

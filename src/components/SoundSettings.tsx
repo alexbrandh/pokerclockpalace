@@ -5,10 +5,11 @@ import { Slider } from '@/components/ui/slider';
 import { Switch } from '@/components/ui/switch';
 import { Volume2, VolumeX, Play } from 'lucide-react';
 import { motion } from 'framer-motion';
+import type { SoundSettings as AjustesDeSonido } from '@/hooks/useSoundSystem';
 
 interface SoundSettingsProps {
-  soundSettings: any;
-  onUpdateSettings: (updates: any) => void;
+  soundSettings: AjustesDeSonido;
+  onUpdateSettings: (updates: Partial<AjustesDeSonido>) => void;
   onPlaySound: (soundType: string) => void;
 }
 

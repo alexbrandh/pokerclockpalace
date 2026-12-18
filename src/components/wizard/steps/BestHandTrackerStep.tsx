@@ -4,17 +4,18 @@ import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Trophy, User, Award } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface BestHandTrackerStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function BestHandTrackerStep({ data, onUpdate }: BestHandTrackerStepProps) {
   const [bestHandWinner, setBestHandWinner] = useState(data.best_hand_winner || '');
   const [bestHandType, setBestHandType] = useState(data.best_hand_type || '');
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 

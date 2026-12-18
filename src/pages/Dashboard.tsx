@@ -228,12 +228,12 @@ export default function Dashboard() {
           </div>
           
           <div className="flex gap-2">
-            {['all', 'active', 'paused', 'finished'].map((status) => (
+            {(['all', 'active', 'paused', 'finished'] as const).map((status) => (
               <Button
                 key={status}
                 variant={filterStatus === status ? 'default' : 'outline'}
                 size="sm"
-                onClick={() => setFilterStatus(status as any)}
+                onClick={() => setFilterStatus(status)}
               >
                 {status === 'all' ? 'Todos' : 
                  status === 'active' ? 'Activos' :

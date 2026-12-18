@@ -5,7 +5,7 @@
 # Exit 0 = todo bien (o nada que comprobar); exit 2 = hay que arreglar algo.
 # Solo van las comprobaciones que pasaban al instalarlo (18-dic-2026).
 
-COMPROBACIONES=("npx tsc --noEmit -p tsconfig.app.json")
+COMPROBACIONES=("npm run -s lint" "npx tsc --noEmit -p tsconfig.app.json")
 
 cd "${CLAUDE_PROJECT_DIR:-.}" || exit 0
 

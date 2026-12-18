@@ -1,6 +1,7 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import type { OrientationManager } from '@/types/mobile-optimization';
+import type { OrientacionConBloqueo, PantallaConPrefijos } from '@/types/navegador';
 
 export function useOrientationManager(): OrientationManager {
   const [orientation, setOrientation] = useState<'portrait' | 'landscape'>('portrait');
@@ -13,7 +14,7 @@ export function useOrientationManager(): OrientationManager {
 
   useEffect(() => {
     // Check screen orientation API support
-    const supported = !!(screen.orientation || (screen as any).mozOrientation || (screen as any).msOrientation);
+    const supported = !!(screen.orientation || (screen as PantallaConPrefijos).mozOrientation || (screen as PantallaConPrefijos).msOrientation);
     setScreenOrientationSupported(supported);
     
     updateOrientation();
@@ -37,12 +38,12 @@ export function useOrientationManager(): OrientationManager {
     try {
       const orientation = screen.orientation;
       
-      if (orientation && (orientation as any).lock) {
-        await (orientation as any).lock('landscape');
+      if (orientation && (orientation as OrientacionConBloqueo).lock) {
+        await (orientation as OrientacionConBloqueo).lock('landscape');
         console.log('✅ Orientation locked to landscape');
         return true;
-      } else if ((screen as any).lockOrientation) {
-        (screen as any).lockOrientation('landscape');
+      } else if ((screen as PantallaConPrefijos).lockOrientation) {
+        (screen as PantallaConPrefijos).lockOrientation('landscape');
         console.log('✅ Orientation locked (legacy API)');
         return true;
       } else {

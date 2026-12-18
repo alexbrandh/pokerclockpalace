@@ -1,6 +1,7 @@
 
 import { supabase, getCurrentUserId, generateAccessCode } from '@/lib/supabase'
 import { TournamentStructure } from '@/types/tournament'
+import { comoJson } from '@/lib/json'
 
 export class TournamentCreationService {
   static async createTournament(structure: TournamentStructure, city: string): Promise<string> {
@@ -16,9 +17,9 @@ export class TournamentCreationService {
         reentry_fee: structure.reentryFee,
         guaranteed_prize_pool: structure.guaranteedPrizePool,
         initial_stack: structure.initialStack,
-        levels: structure.levels as any, // Convert to JSON
+        levels: comoJson(structure.levels),
         break_after_levels: structure.breakAfterLevels,
-        payout_structure: structure.payoutStructure as any, // Convert to JSON
+        payout_structure: comoJson(structure.payoutStructure),
         status: 'created',
         created_by: userId,
         city: city,
@@ -54,7 +55,7 @@ export class TournamentCreationService {
       .insert({
         tournament_id: tournament.id,
         action: 'tournament_created',
-        details: { structure, city } as any, // Convert to JSON
+        details: comoJson({ structure, city }),
         created_by: userId
       })
 

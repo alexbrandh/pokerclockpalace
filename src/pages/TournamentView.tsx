@@ -8,6 +8,7 @@ import { TournamentClock } from '@/components/TournamentClock'
 import { RealtimeConnectionStatus } from '@/components/RealtimeConnectionStatus'
 import { TournamentSettings } from '@/components/TournamentSettings'
 import { useHotkeys } from 'react-hotkeys-hook'
+import type { AjustesDelTorneo } from '@/types/tournament-context'
 
 export default function TournamentView() {
   const { id } = useParams<{ id: string }>()
@@ -47,7 +48,7 @@ export default function TournamentView() {
   useHotkeys('d', () => navigate('/'), { preventDefault: true })
   useHotkeys('s', () => setShowSettings(true), { preventDefault: true })
 
-  const handleUpdateTournament = async (updates: any) => {
+  const handleUpdateTournament = async (updates: AjustesDelTorneo) => {
     if (currentTournament && updateTournament) {
       await updateTournament(currentTournament.id, updates)
     }

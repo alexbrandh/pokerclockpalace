@@ -107,7 +107,7 @@ export interface Database {
           id: string
           tournament_id: string
           action: string
-          details: Record<string, any>
+          details: Record<string, unknown>
           created_by: string
           created_at: string
         }
@@ -115,7 +115,7 @@ export interface Database {
           id?: string
           tournament_id: string
           action: string
-          details: Record<string, any>
+          details: Record<string, unknown>
           created_by: string
           created_at?: string
         }
@@ -123,7 +123,7 @@ export interface Database {
           id?: string
           tournament_id?: string
           action?: string
-          details?: Record<string, any>
+          details?: Record<string, unknown>
           created_by?: string
           created_at?: string
         }

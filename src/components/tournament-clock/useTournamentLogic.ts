@@ -1,3 +1,4 @@
+import type { TournamentState } from '@/types/tournament';
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTournament } from '@/contexts/TournamentContext';
@@ -8,7 +9,7 @@ export function useTournamentLogic() {
   const { playSound } = useSoundSystem();
   
   const [lastMinuteAlert, setLastMinuteAlert] = useState(false);
-  const [actionHistory, setActionHistory] = useState<Array<Partial<any>>>([]);
+  const [actionHistory, setActionHistory] = useState<Array<Partial<TournamentState>>>([]);
 
   // Helper function to save state for undo
   const saveStateForUndo = useCallback(() => {

@@ -1,10 +1,10 @@
 
 import React from 'react';
-import { TournamentState } from '@/types/tournament';
+import { TournamentLevel, TournamentState } from '@/types/tournament';
 
 interface MobileExpandedStatsProps {
   tournament: TournamentState;
-  currentLevel: any;
+  currentLevel: TournamentLevel;
 }
 
 export function MobileExpandedStats({ tournament, currentLevel }: MobileExpandedStatsProps) {

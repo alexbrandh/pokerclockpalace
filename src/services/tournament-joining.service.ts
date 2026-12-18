@@ -1,6 +1,7 @@
 
 import { supabase } from '@/lib/supabase'
-import { TournamentState } from '@/types/tournament'
+import { TournamentLevel, TournamentState } from '@/types/tournament'
+import { desdeJson } from '@/lib/json'
 
 export class TournamentJoiningService {
   static async joinTournament(tournamentId: string): Promise<{ tournament: TournamentState }> {
@@ -42,9 +43,9 @@ export class TournamentJoiningService {
           reentryFee: tournament.reentry_fee,
           guaranteedPrizePool: tournament.guaranteed_prize_pool,
           initialStack: tournament.initial_stack,
-          levels: tournament.levels as any, // Convert from JSON
+          levels: desdeJson<TournamentLevel[]>(tournament.levels),
           breakAfterLevels: tournament.break_after_levels,
-          payoutStructure: tournament.payout_structure as any // Convert from JSON
+          payoutStructure: desdeJson<number[]>(tournament.payout_structure)
         },
         currentLevelIndex: state.current_level_index,
         timeRemaining: state.time_remaining,

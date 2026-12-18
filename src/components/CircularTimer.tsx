@@ -1,10 +1,11 @@
+import type { TournamentLevel } from '@/types/tournament';
 
 import React from 'react';
 import { motion } from 'framer-motion';
 
 interface CircularTimerProps {
   timeRemaining: number;
-  currentLevel: any;
+  currentLevel: TournamentLevel;
   progress: number;
   lastMinuteAlert: boolean;
   nextBreakTime: string;

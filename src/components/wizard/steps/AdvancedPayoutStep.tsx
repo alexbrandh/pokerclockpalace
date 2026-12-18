@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Trophy, Calculator, Target, Plus, Minus, DollarSign } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface AdvancedPayoutStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function AdvancedPayoutStep({ data, onUpdate }: AdvancedPayoutStepProps) {
@@ -16,7 +17,7 @@ export function AdvancedPayoutStep({ data, onUpdate }: AdvancedPayoutStepProps) 
   const [customPayouts, setCustomPayouts] = useState(data.payoutStructure || [50, 30, 20]);
   const [itmPercentage, setItmPercentage] = useState(data.itm_percentage || 15);
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 

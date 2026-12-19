@@ -5,14 +5,15 @@ import { Textarea } from '@/components/ui/textarea';
 import { Switch } from '@/components/ui/switch';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { MapPin, Calendar, Users, FileText, Gift } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface BasicInfoStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function BasicInfoStep({ data, onUpdate }: BasicInfoStepProps) {
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     const updatedData = { ...data, [field]: value };
     
     // If freeroll is enabled, only set initial buy_in to 0

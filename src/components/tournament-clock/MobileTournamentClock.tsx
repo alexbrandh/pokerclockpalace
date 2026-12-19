@@ -6,16 +6,16 @@ import { MobileExpandedStats } from '@/components/mobile/MobileExpandedStats';
 import { MobilePrizeInfo } from '@/components/mobile/MobilePrizeInfo';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { useMobileOptimization } from '@/hooks/useMobileOptimization';
-import { TournamentState } from '@/types/tournament';
+import { TournamentLevel, TournamentState } from '@/types/tournament';
 
 interface MobileTournamentClockProps {
   tournament: TournamentState;
-  currentLevel: any;
-  nextLevelData: any;
+  currentLevel: TournamentLevel;
+  nextLevelData: TournamentLevel | undefined;
   progress: number;
   lastMinuteAlert: boolean;
   nextBreakTime: string;
-  actionHistory: any[];
+  actionHistory: Array<Partial<TournamentState>>;
   toggleTimer: () => void;
   nextLevel: () => void;
   resetLevel: () => void;

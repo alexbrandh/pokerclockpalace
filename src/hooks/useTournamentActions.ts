@@ -2,6 +2,7 @@
 import { useCallback } from 'react';
 import { useSupabaseTournament } from '@/contexts/SupabaseTournamentContext';
 import { useSoundSystem } from '@/hooks/useSoundSystem';
+import type { TournamentState } from '@/types/tournament';
 
 export function useTournamentActions() {
   const { currentTournament, updateTournamentState } = useSupabaseTournament();
@@ -14,7 +15,7 @@ export function useTournamentActions() {
     
     if (currentTournament.isPaused) {
       // When resuming, set start_time if it doesn't exist
-      const updates: any = {
+      const updates: Partial<TournamentState> = {
         isRunning: true,
         isPaused: false
       };

@@ -1,7 +1,7 @@
 
 import { useState, useCallback, useRef } from 'react';
 
-interface SoundSettings {
+export interface SoundSettings {
   masterVolume: number;
   levelChangeSound: boolean;
   breakSound: boolean;
@@ -61,7 +61,7 @@ export function useSoundSystem() {
     audio.play().catch(() => {
       // Create fallback beep sound using Web Audio API
       try {
-        const audioContext = new (window.AudioContext || (window as any).webkitAudioContext)();
+        const audioContext = new (window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext)();
         const oscillator = audioContext.createOscillator();
         const gainNode = audioContext.createGain();
 

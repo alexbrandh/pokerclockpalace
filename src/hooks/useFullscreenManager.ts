@@ -3,6 +3,7 @@ import { useState, useEffect, useCallback } from 'react';
 import { useSafariFullscreenManager } from './useSafariFullscreenManager';
 import { detectSafariMobile } from '@/utils/safariMobileUtils';
 import type { FullscreenManager } from '@/types/mobile-optimization';
+import type { DocumentoConPrefijos, ElementoConPrefijos, OrientacionConBloqueo } from '@/types/navegador';
 
 export function useFullscreenManager(
   onDebugInfo?: (info: string) => void,
@@ -15,20 +16,9 @@ export function useFullscreenManager(
   const safariInfo = detectSafariMobile();
   const safariManager = useSafariFullscreenManager(onDebugInfo, lockToLandscape);
 
-  // If Safari iOS, use Safari manager
-  if (safariInfo.isIOSSafari) {
-    return {
-      isFullscreen: safariManager.isFullscreen,
-      fullscreenSupported: safariManager.fullscreenSupported,
-      enterFullscreen: safariManager.enterFullscreen,
-      exitFullscreen: safariManager.exitFullscreen,
-      toggleFullscreen: safariManager.toggleFullscreen
-    };
-  }
-
   // For Chrome mobile and other browsers
   const updateFullscreenState = useCallback(() => {
-    const fullscreen = !!(document.fullscreenElement || (document as any).webkitFullscreenElement || (document as any).mozFullScreenElement);
+    const fullscreen = !!(document.fullscreenElement || (document as DocumentoConPrefijos).webkitFullscreenElement || (document as DocumentoConPrefijos).mozFullScreenElement);
     setIsFullscreen(fullscreen);
   }, []);
 
@@ -36,16 +26,16 @@ export function useFullscreenManager(
     // Check fullscreen support with vendor prefixes
     const supported = !!(
       document.documentElement.requestFullscreen ||
-      (document.documentElement as any).webkitRequestFullscreen ||
-      (document.documentElement as any).mozRequestFullScreen ||
-      (document.documentElement as any).msRequestFullscreen
+      (document.documentElement as ElementoConPrefijos).webkitRequestFullscreen ||
+      (document.documentElement as ElementoConPrefijos).mozRequestFullScreen ||
+      (document.documentElement as ElementoConPrefijos).msRequestFullscreen
     );
     setFullscreenSupported(supported);
     
     updateFullscreenState();
     
     const handleFullscreenChange = () => {
-      console.log('🔄 Fullscreen change detected:', !!(document.fullscreenElement || (document as any).webkitFullscreenElement));
+      console.log('🔄 Fullscreen change detected:', !!(document.fullscreenElement || (document as DocumentoConPrefijos).webkitFullscreenElement));
       updateFullscreenState();
     };
 
@@ -91,8 +81,8 @@ export function useFullscreenManager(
             onDebugInfo?.(`Error Chrome: ${error.message}. Intenta de nuevo.`);
             setTimeout(() => onDebugInfo?.(''), 4000);
           });
-        } else if ((element as any).webkitRequestFullscreen) {
-          (element as any).webkitRequestFullscreen();
+        } else if ((element as ElementoConPrefijos).webkitRequestFullscreen) {
+          (element as ElementoConPrefijos).webkitRequestFullscreen();
           setTimeout(async () => {
             await lockToLandscape?.();
             onDebugInfo?.('Pantalla completa webkit activada');
@@ -117,15 +107,15 @@ export function useFullscreenManager(
         if (element.requestFullscreen) {
           console.log('📱 Using standard requestFullscreen API');
           await element.requestFullscreen();
-        } else if ((element as any).webkitRequestFullscreen) {
+        } else if ((element as ElementoConPrefijos).webkitRequestFullscreen) {
           console.log('📱 Using webkit requestFullscreen API');
-          await (element as any).webkitRequestFullscreen();
-        } else if ((element as any).mozRequestFullScreen) {
+          await (element as ElementoConPrefijos).webkitRequestFullscreen();
+        } else if ((element as ElementoConPrefijos).mozRequestFullScreen) {
           console.log('📱 Using moz requestFullScreen API');
-          await (element as any).mozRequestFullScreen();
-        } else if ((element as any).msRequestFullscreen) {
+          await (element as ElementoConPrefijos).mozRequestFullScreen();
+        } else if ((element as ElementoConPrefijos).msRequestFullscreen) {
           console.log('📱 Using ms requestFullscreen API');
-          await (element as any).msRequestFullscreen();
+          await (element as ElementoConPrefijos).msRequestFullscreen();
         } else {
           throw new Error('Fullscreen API not supported');
         }
@@ -170,12 +160,12 @@ export function useFullscreenManager(
     try {
       if (document.exitFullscreen) {
         await document.exitFullscreen();
-      } else if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
-      } else if ((document as any).msExitFullscreen) {
-        await (document as any).msExitFullscreen();
+      } else if ((document as DocumentoConPrefijos).webkitExitFullscreen) {
+        await (document as DocumentoConPrefijos).webkitExitFullscreen();
+      } else if ((document as DocumentoConPrefijos).mozCancelFullScreen) {
+        await (document as DocumentoConPrefijos).mozCancelFullScreen();
+      } else if ((document as DocumentoConPrefijos).msExitFullscreen) {
+        await (document as DocumentoConPrefijos).msExitFullscreen();
       }
       
       console.log('✅ Exited fullscreen successfully');
@@ -184,8 +174,8 @@ export function useFullscreenManager(
       // Unlock orientation
       try {
         const orientation = screen.orientation;
-        if (orientation && (orientation as any).unlock) {
-          (orientation as any).unlock();
+        if (orientation && (orientation as OrientacionConBloqueo).unlock) {
+          (orientation as OrientacionConBloqueo).unlock();
         }
       } catch (e) {
         console.log('⚠️ Could not unlock orientation:', e);
@@ -218,6 +208,18 @@ export function useFullscreenManager(
       return result instanceof Promise ? await result : result;
     }
   }, [isFullscreen, enterFullscreen, exitFullscreen]);
+
+  // En Safari de iPhone manda su propio gestor. Se decide aquí, al final: los
+  // hooks de arriba tienen que llamarse siempre, en el mismo orden.
+  if (safariInfo.isIOSSafari) {
+    return {
+      isFullscreen: safariManager.isFullscreen,
+      fullscreenSupported: safariManager.fullscreenSupported,
+      enterFullscreen: safariManager.enterFullscreen,
+      exitFullscreen: safariManager.exitFullscreen,
+      toggleFullscreen: safariManager.toggleFullscreen
+    };
+  }
 
   return {
     isFullscreen,

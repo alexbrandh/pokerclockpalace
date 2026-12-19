@@ -5,10 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import { Volume2, Upload, Play, Trash2, Mic } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface SoundsStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function SoundsStep({ data, onUpdate }: SoundsStepProps) {
@@ -21,7 +22,7 @@ export function SoundsStep({ data, onUpdate }: SoundsStepProps) {
     { id: 'warning', name: 'Advertencia', description: 'Alertas generales' }
   ];
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 

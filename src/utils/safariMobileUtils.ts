@@ -1,3 +1,4 @@
+import type { DocumentoConPrefijos, ElementoConPrefijos, OrientacionConBloqueo, NavigatorConStandalone } from '@/types/navegador';
 
 export interface SafariMobileInfo {
   isIOSSafari: boolean;
@@ -12,7 +13,7 @@ export function detectSafariMobile(): SafariMobileInfo {
   const isIOS = /iPad|iPhone|iPod/.test(userAgent);
   const isSafari = /Safari/.test(userAgent) && !/Chrome|CriOS|FxiOS|OPiOS/.test(userAgent);
   const isChromeMobile = /Chrome/.test(userAgent) && /Mobile/.test(userAgent);
-  const isStandalone = (window.navigator as any).standalone === true;
+  const isStandalone = (window.navigator as NavigatorConStandalone).standalone === true;
   
   // Extract Safari version
   const versionMatch = userAgent.match(/Version\/([0-9]+\.[0-9]+)/);
@@ -21,8 +22,8 @@ export function detectSafariMobile(): SafariMobileInfo {
   // Check fullscreen support more thoroughly
   const supportsFullscreen = !!(
     document.documentElement.requestFullscreen ||
-    (document.documentElement as any).webkitRequestFullscreen ||
-    (document.documentElement as any).webkitEnterFullscreen
+    (document.documentElement as ElementoConPrefijos).webkitRequestFullscreen ||
+    (document.documentElement as ElementoConPrefijos).webkitEnterFullscreen
   );
   
   return {
@@ -99,11 +100,11 @@ export function createVideoFullscreen(): Promise<boolean> {
       }
       
       // Use webkitEnterFullscreen for true fullscreen on Safari iOS
-      if ((fullscreenVideoElement as any).webkitEnterFullscreen) {
-        (fullscreenVideoElement as any).webkitEnterFullscreen();
+      if ((fullscreenVideoElement as ElementoConPrefijos).webkitEnterFullscreen) {
+        (fullscreenVideoElement as ElementoConPrefijos).webkitEnterFullscreen();
         
         fullscreenVideoElement.addEventListener('webkitfullscreenchange', () => {
-          const isInFullscreen = (document as any).webkitFullscreenElement === fullscreenVideoElement;
+          const isInFullscreen = (document as DocumentoConPrefijos).webkitFullscreenElement === fullscreenVideoElement;
           console.log('🍎 Video fullscreen change:', isInFullscreen);
           resolve(isInFullscreen);
         }, { once: true });
@@ -122,13 +123,13 @@ export function exitVideoFullscreen(): boolean {
   console.log('🍎 Exiting video fullscreen');
   
   try {
-    if ((document as any).webkitExitFullscreen) {
-      (document as any).webkitExitFullscreen();
+    if ((document as DocumentoConPrefijos).webkitExitFullscreen) {
+      (document as DocumentoConPrefijos).webkitExitFullscreen();
       return true;
     }
     
-    if (fullscreenVideoElement && (fullscreenVideoElement as any).webkitExitFullscreen) {
-      (fullscreenVideoElement as any).webkitExitFullscreen();
+    if (fullscreenVideoElement && (fullscreenVideoElement as ElementoConPrefijos).webkitExitFullscreen) {
+      (fullscreenVideoElement as ElementoConPrefijos).webkitExitFullscreen();
       return true;
     }
     
@@ -162,8 +163,8 @@ export function createPseudoFullscreen() {
   
   // Try to lock orientation
   try {
-    if (screen.orientation && (screen.orientation as any).lock) {
-      (screen.orientation as any).lock('landscape');
+    if (screen.orientation && (screen.orientation as OrientacionConBloqueo).lock) {
+      (screen.orientation as OrientacionConBloqueo).lock('landscape');
     }
   } catch (e) {
     console.log('⚠️ Could not lock orientation:', e);
@@ -192,8 +193,8 @@ export function exitPseudoFullscreen() {
   
   // Unlock orientation
   try {
-    if (screen.orientation && (screen.orientation as any).unlock) {
-      (screen.orientation as any).unlock();
+    if (screen.orientation && (screen.orientation as OrientacionConBloqueo).unlock) {
+      (screen.orientation as OrientacionConBloqueo).unlock();
     }
   } catch (e) {
     console.log('⚠️ Could not unlock orientation:', e);

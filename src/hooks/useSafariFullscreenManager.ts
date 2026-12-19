@@ -8,6 +8,7 @@ import {
   createPseudoFullscreen, 
   exitPseudoFullscreen 
 } from '@/utils/safariMobileUtils';
+import type { DocumentoConPrefijos, ElementoConPrefijos, OrientacionConBloqueo } from '@/types/navegador';
 
 export function useSafariFullscreenManager(
   onDebugInfo?: (info: string) => void,
@@ -30,13 +31,13 @@ export function useSafariFullscreenManager(
     const updateFullscreenState = () => {
       const fullscreen = !!(
         document.fullscreenElement || 
-        (document as any).webkitFullscreenElement || 
-        (document as any).mozFullScreenElement
+        (document as DocumentoConPrefijos).webkitFullscreenElement || 
+        (document as DocumentoConPrefijos).mozFullScreenElement
       );
       setIsFullscreen(fullscreen);
       
       // Check for video fullscreen
-      const videoFullscreen = (document as any).webkitFullscreenElement?.tagName === 'VIDEO';
+      const videoFullscreen = (document as DocumentoConPrefijos).webkitFullscreenElement?.tagName === 'VIDEO';
       setIsVideoFullscreen(videoFullscreen);
     };
 
@@ -90,10 +91,10 @@ export function useSafariFullscreenManager(
         
         if (element.requestFullscreen) {
           await element.requestFullscreen();
-        } else if ((element as any).webkitRequestFullscreen) {
-          await (element as any).webkitRequestFullscreen();
-        } else if ((element as any).mozRequestFullScreen) {
-          await (element as any).mozRequestFullScreen();
+        } else if ((element as ElementoConPrefijos).webkitRequestFullscreen) {
+          await (element as ElementoConPrefijos).webkitRequestFullscreen();
+        } else if ((element as ElementoConPrefijos).mozRequestFullScreen) {
+          await (element as ElementoConPrefijos).mozRequestFullScreen();
         }
         
         setTimeout(async () => {
@@ -153,16 +154,16 @@ export function useSafariFullscreenManager(
       // Try native fullscreen exit
       if (document.exitFullscreen) {
         await document.exitFullscreen();
-      } else if ((document as any).webkitExitFullscreen) {
-        await (document as any).webkitExitFullscreen();
-      } else if ((document as any).mozCancelFullScreen) {
-        await (document as any).mozCancelFullScreen();
+      } else if ((document as DocumentoConPrefijos).webkitExitFullscreen) {
+        await (document as DocumentoConPrefijos).webkitExitFullscreen();
+      } else if ((document as DocumentoConPrefijos).mozCancelFullScreen) {
+        await (document as DocumentoConPrefijos).mozCancelFullScreen();
       }
       
       // Unlock orientation
       try {
-        if (screen.orientation && (screen.orientation as any).unlock) {
-          (screen.orientation as any).unlock();
+        if (screen.orientation && (screen.orientation as OrientacionConBloqueo).unlock) {
+          (screen.orientation as OrientacionConBloqueo).unlock();
         }
       } catch (e) {
         console.log('⚠️ Could not unlock orientation:', e);

@@ -1,10 +1,11 @@
+import type { TournamentState } from '@/types/tournament';
 
 import { useState, useCallback } from 'react';
 import { useSupabaseTournament } from '@/contexts/SupabaseTournamentContext';
 
 export function useTournamentHistory() {
   const { currentTournament, updateTournamentState } = useSupabaseTournament();
-  const [actionHistory, setActionHistory] = useState<Array<Partial<any>>>([]);
+  const [actionHistory, setActionHistory] = useState<Array<Partial<TournamentState>>>([]);
 
   // Helper function to save state for undo
   const saveStateForUndo = useCallback(() => {

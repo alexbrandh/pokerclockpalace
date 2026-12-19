@@ -1,14 +1,16 @@
 
 import React from 'react';
 import { EnhancedLevelEditor } from '@/components/level-editor/EnhancedLevelEditor';
+import type { WizardData } from '@/types/wizard';
+import type { TournamentLevel } from '@/types/tournament';
 
 interface BlindStructureStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function BlindStructureStep({ data, onUpdate }: BlindStructureStepProps) {
-  const handleLevelsChange = (levels: any[]) => {
+  const handleLevelsChange = (levels: TournamentLevel[]) => {
     onUpdate({ levels });
   };
 

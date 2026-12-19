@@ -1,12 +1,13 @@
 
 import { TournamentStructure, TournamentState } from '@/types/tournament'
-import { Tournament } from '@/types/tournament-context'
+import { Tournament, AjustesDelTorneo } from '@/types/tournament-context'
 import { RealtimeChannel } from '@supabase/supabase-js'
 import { TournamentCreationService } from './tournament-creation.service'
 import { TournamentLoadingService } from './tournament-loading.service'
 import { TournamentJoiningService } from './tournament-joining.service'
 import { TournamentStateUpdateService } from './tournament-state-update.service'
 import { TournamentDeletionService } from './tournament-deletion.service'
+import { comoJson } from '@/lib/json'
 
 export class TournamentService {
   static async createTournament(structure: TournamentStructure, city: string): Promise<string> {
@@ -25,12 +26,12 @@ export class TournamentService {
     return TournamentStateUpdateService.updateTournamentState(tournamentId, updates);
   }
 
-  static async updateTournament(tournamentId: string, updates: any): Promise<void> {
+  static async updateTournament(tournamentId: string, updates: AjustesDelTorneo): Promise<void> {
     const { supabase } = await import('@/integrations/supabase/client');
     
     const { error } = await supabase
       .from('tournaments')
-      .update(updates)
+      .update({ ...updates, levels: comoJson(updates.levels) })
       .eq('id', tournamentId);
 
     if (error) {

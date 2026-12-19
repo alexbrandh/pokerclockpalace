@@ -10,11 +10,12 @@ import { SoundSettings } from '@/components/SoundSettings';
 import { EnhancedLevelEditor } from '@/components/level-editor/EnhancedLevelEditor';
 import { TournamentLevel } from '@/types/tournament';
 import { useSoundSystem } from '@/hooks/useSoundSystem';
+import type { AjustesDelTorneo } from '@/types/tournament-context';
 
 interface TournamentSettingsProps {
-  tournament: any;
+  tournament: AjustesDelTorneo;
   onClose: () => void;
-  onUpdate: (updates: any) => void;
+  onUpdate: (updates: AjustesDelTorneo) => void | Promise<void>;
 }
 
 export function TournamentSettings({ tournament, onClose, onUpdate }: TournamentSettingsProps) {
@@ -23,8 +24,8 @@ export function TournamentSettings({ tournament, onClose, onUpdate }: Tournament
   
   console.log('TournamentSettings - Received tournament:', tournament);
   
-  const [localData, setLocalData] = useState(() => {
-    const data = {
+  const [localData, setLocalData] = useState<AjustesDelTorneo>(() => {
+    const data: AjustesDelTorneo = {
       name: tournament?.name || '',
       city: tournament?.city || '',
       buy_in: tournament?.buy_in || 0,
@@ -57,9 +58,9 @@ export function TournamentSettings({ tournament, onClose, onUpdate }: Tournament
     }
   };
 
-  const updateData = (field: string, value: any) => {
+  const updateData = <K extends keyof AjustesDelTorneo>(field: K, value: AjustesDelTorneo[K]) => {
     console.log(`TournamentSettings - Updating ${field} to:`, value);
-    setLocalData((prev: any) => {
+    setLocalData((prev) => {
       const newData = { ...prev, [field]: value };
       console.log('TournamentSettings - New localData:', newData);
       return newData;

@@ -5,6 +5,7 @@ import { Button } from '@/components/ui/button';
 import { Progress } from '@/components/ui/progress';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { TournamentStructure } from '@/types/tournament';
+import type { WizardData } from '@/types/wizard';
 import { BasicInfoStep } from './steps/BasicInfoStep';
 import { FeeStructureStep } from './steps/FeeStructureStep';
 import { TournamentTypeStep } from './steps/TournamentTypeStep';
@@ -19,7 +20,7 @@ interface TournamentWizardProps {
 
 export function TournamentWizard({ onTournamentCreated }: TournamentWizardProps) {
   const [currentStep, setCurrentStep] = useState(0);
-  const [wizardData, setWizardData] = useState<any>({
+  const [wizardData, setWizardData] = useState<WizardData>({
     // Basic Info
     name: 'Garage Poker League',
     city: '',
@@ -94,7 +95,7 @@ export function TournamentWizard({ onTournamentCreated }: TournamentWizardProps)
     'Confirmar'
   ];
 
-  const updateWizardData = (stepData: any) => {
+  const updateWizardData = (stepData: Partial<WizardData>) => {
     setWizardData(prev => ({ ...prev, ...stepData }));
   };
 
@@ -193,7 +194,7 @@ export function TournamentWizard({ onTournamentCreated }: TournamentWizardProps)
               <div>
                 <h4 className="font-semibold mb-2">Estructura de Niveles</h4>
                 <div className="space-y-1 text-sm">
-                  {wizardData.levels.slice(0, 5).map((level: any, index: number) => (
+                  {wizardData.levels.slice(0, 5).map((level, index) => (
                     <p key={level.id}>
                       <span className="text-muted-foreground">Nivel {index + 1}:</span> {
                         level.isBreak 

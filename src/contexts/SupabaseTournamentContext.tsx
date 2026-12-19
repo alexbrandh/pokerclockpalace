@@ -1,12 +1,13 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react'
-import { TournamentState } from '@/types/tournament'
-import { Tournament, SupabaseTournamentContextType, TournamentStateDB } from '@/types/tournament-context'
+import { TournamentState, TournamentStructure } from '@/types/tournament'
+import { Tournament, SupabaseTournamentContextType, TournamentStateDB, AjustesDelTorneo } from '@/types/tournament-context'
 import { TournamentService } from '@/services/tournament-service'
 import { isSupabaseConfigured } from '@/lib/supabase'
 import { useToast } from '@/hooks/use-toast'
 import { usePollingOnly } from '@/hooks/usePollingOnly'
 import { secureLog, secureError, sanitizeError, validateTournamentData } from '@/utils/securityUtils'
+import type { CambioDeEstado } from '@/hooks/usePollingOnly'
 
 const SupabaseTournamentContext = createContext<SupabaseTournamentContextType | null>(null)
 
@@ -21,11 +22,11 @@ export function SupabaseTournamentProvider({ children }: { children: React.React
   secureLog('Supabase configured:', isSupabaseConfigured());
 
   // Simple real-time connection
-  const handleStateUpdate = useCallback((payload: any) => {
+  const handleStateUpdate = useCallback((payload: CambioDeEstado) => {
     secureLog('📡 Processing update:', payload.eventType);
     
-    if (payload.new && payload.eventType !== 'DELETE') {
-      const newState = payload.new as TournamentStateDB
+    if (payload.new) {
+      const newState = payload.new
       
       setCurrentTournament(prev => {
         if (!prev) return null;
@@ -63,7 +64,7 @@ export function SupabaseTournamentProvider({ children }: { children: React.React
     }
   }, [realtimeConnection.isConnected, realtimeConnection.error]);
 
-  const createTournament = async (structure: any, city: string): Promise<string> => {
+  const createTournament = async (structure: TournamentStructure, city: string): Promise<string> => {
     // Validate tournament data before creating
     const validation = validateTournamentData(structure);
     if (!validation.isValid) {
@@ -214,7 +215,7 @@ export function SupabaseTournamentProvider({ children }: { children: React.React
     }
   }
 
-  const updateTournament = async (tournamentId: string, updates: any) => {
+  const updateTournament = async (tournamentId: string, updates: AjustesDelTorneo) => {
     try {
       setIsLoading(true)
       setError(null)

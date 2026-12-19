@@ -6,10 +6,11 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Switch } from '@/components/ui/switch';
 import { Trophy, Calculator, Target, Plus, Minus, DollarSign, Award } from 'lucide-react';
+import type { WizardData } from '@/types/wizard';
 
 interface AdvancedPrizeDistributionStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function AdvancedPrizeDistributionStep({ data, onUpdate }: AdvancedPrizeDistributionStepProps) {
@@ -17,7 +18,7 @@ export function AdvancedPrizeDistributionStep({ data, onUpdate }: AdvancedPrizeD
   const [customPayouts, setCustomPayouts] = useState(data.payoutStructure || [50, 30, 20]);
   const [itmPercentage, setItmPercentage] = useState(data.itm_percentage || 15);
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 

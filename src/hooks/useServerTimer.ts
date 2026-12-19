@@ -32,7 +32,7 @@ export function useServerTimer(tournamentId: string | null) {
       
       // Calculate time remaining using the improved mathematical approach
       const { data: timeData, error: timeError } = await supabase.rpc(
-        'calculate_time_remaining' as any,
+        'calculate_time_remaining',
         { p_tournament_id: tournamentId }
       );
 
@@ -71,7 +71,7 @@ export function useServerTimer(tournamentId: string | null) {
       
       // Calculate current level index using the improved mathematical approach
       const { data: levelData, error: levelError } = await supabase.rpc(
-        'calculate_current_level_index' as any,
+        'calculate_current_level_index',
         { p_tournament_id: tournamentId }
       );
 

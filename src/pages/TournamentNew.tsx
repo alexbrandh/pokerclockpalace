@@ -5,12 +5,13 @@ import { useSupabaseTournament } from '@/contexts/SupabaseTournamentContext'
 import { TournamentWizard } from '@/components/wizard/TournamentWizard'
 import { Button } from '@/components/ui/button'
 import { ArrowLeft } from 'lucide-react'
+import type { TournamentStructure } from '@/types/tournament'
 
 export default function TournamentNew() {
   const navigate = useNavigate()
   const { createTournament } = useSupabaseTournament()
 
-  const handleTournamentCreated = async (structure: any, city: string) => {
+  const handleTournamentCreated = async (structure: TournamentStructure, city: string) => {
     try {
       const tournamentId = await createTournament(structure, city)
       navigate(`/tournament/${tournamentId}`)

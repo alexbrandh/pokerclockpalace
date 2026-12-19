@@ -6,10 +6,11 @@ import { Label } from '@/components/ui/label';
 import { Wand2, Clock, Target, TrendingUp, Coffee, BarChart3 } from 'lucide-react';
 import { TournamentLevel } from '@/types/tournament';
 import { EnhancedLevelEditor } from '@/components/level-editor/EnhancedLevelEditor';
+import type { WizardData } from '@/types/wizard';
 
 interface IntelligentLevelGeneratorStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function IntelligentLevelGeneratorStep({ data, onUpdate }: IntelligentLevelGeneratorStepProps) {
@@ -125,8 +126,8 @@ export function IntelligentLevelGeneratorStep({ data, onUpdate }: IntelligentLev
     }));
   };
 
-  const totalTime = data.levels?.reduce((total: number, level: any) => total + level.duration, 0) || 0;
-  const gameTime = data.levels?.filter((l: any) => !l.isBreak).reduce((total: number, level: any) => total + level.duration, 0) || 0;
+  const totalTime = data.levels?.reduce((total: number, level) => total + level.duration, 0) || 0;
+  const gameTime = data.levels?.filter((l) => !l.isBreak).reduce((total: number, level) => total + level.duration, 0) || 0;
   const breakTime = totalTime - gameTime;
 
   return (
@@ -256,8 +257,8 @@ export function IntelligentLevelGeneratorStep({ data, onUpdate }: IntelligentLev
               </div>
               <div className="text-center">
                 <div className="text-2xl font-bold text-red-600">
-                  {data.levels.filter((l: any) => !l.isBreak).length > 0 ? 
-                    Math.round((data.starting_chips || 10000) / data.levels.filter((l: any) => !l.isBreak)[Math.floor(data.levels.filter((l: any) => !l.isBreak).length / 2)].bigBlind) : 
+                  {data.levels.filter((l) => !l.isBreak).length > 0 ? 
+                    Math.round((data.starting_chips || 10000) / data.levels.filter((l) => !l.isBreak)[Math.floor(data.levels.filter((l) => !l.isBreak).length / 2)].bigBlind) : 
                     0
                   }
                 </div>

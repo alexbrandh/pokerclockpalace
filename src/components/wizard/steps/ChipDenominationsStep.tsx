@@ -5,17 +5,11 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Coins, Upload, Trash2, Eye } from 'lucide-react';
+import type { WizardData, ChipDenomination } from '@/types/wizard';
 
 interface ChipDenominationsStepProps {
-  data: any;
-  onUpdate: (data: any) => void;
-}
-
-interface ChipDenomination {
-  id: string;
-  value: number;
-  color: string;
-  image?: string;
+  data: WizardData;
+  onUpdate: (data: Partial<WizardData>) => void;
 }
 
 export function ChipDenominationsStep({ data, onUpdate }: ChipDenominationsStepProps) {
@@ -30,7 +24,7 @@ export function ChipDenominationsStep({ data, onUpdate }: ChipDenominationsStepP
     { id: '5', value: 5000, color: '#F59E0B' }
   ];
 
-  const handleChange = (field: string, value: any) => {
+  const handleChange = <K extends keyof WizardData>(field: K, value: WizardData[K]) => {
     onUpdate({ [field]: value });
   };
 
